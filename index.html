@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotação com Milhas — São Paulo → Cancún | Domingues Viagens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0B234F;
+    --navy-700:#0E2F6B;
+    --navy-500:#12459E;
+    --ice:#AFC6EC;
+    --ice-soft:#E8EFFA;
+    --bg:#F4F7FC;
+    --white:#FFFFFF;
+    --text:#22314F;
+    --muted:#5D6C88;
+    --green:#0F8A5F;
+    --green-soft:#E4F5EE;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(14,47,107,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.num{font-family:'Sora',sans-serif}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-500) 100%);
+    color:var(--white);
+    padding:26px 0;
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .header-inner img{height:44px;width:auto}
+  .header-tag{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);font-weight:500}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--navy-900) 0%,var(--navy-500) 78%,#1B57BC 100%);
+    color:var(--white);
+    padding:58px 0 150px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{ /* curva de trajeto, eco do logo */
+    content:"";
+    position:absolute;left:0;right:0;bottom:-2px;height:110px;
+    background:var(--bg);
+    clip-path:ellipse(75% 100% at 50% 100%);
+  }
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ice);
+    border:1px solid rgba(175,198,236,.45);border-radius:999px;
+    padding:7px 18px;margin-bottom:26px;
+  }
+  .route{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+  .route h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;letter-spacing:-.02em}
+  .route-path{
+    flex:1;min-width:130px;height:34px;position:relative;
+    display:flex;align-items:center;
+  }
+  .route-path::before{
+    content:"";position:absolute;left:0;right:0;top:50%;
+    border-top:2px dashed rgba(175,198,236,.55);
+  }
+  .route-path svg{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);
+    width:30px;height:30px;fill:var(--white);
+    animation:fly 3.6s ease-in-out infinite;
+  }
+  @keyframes fly{
+    0%,100%{transform:translate(-50%,-52%) rotate(45deg)}
+    50%{transform:translate(-50%,-44%) rotate(45deg)}
+  }
+  .hero p.sub{max-width:620px;color:#D7E3F7;font-size:1.05rem;margin-bottom:30px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(175,198,236,.35);
+    border-radius:999px;padding:8px 16px;
+    font-size:.86rem;font-weight:500;color:#EAF1FC;
+  }
+
+  /* ---------- CARTÃO DE ECONOMIA (destaque) ---------- */
+  .savings-card{
+    margin-top:-92px;position:relative;z-index:2;
+    background:var(--white);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr 1fr 1.2fr;overflow:hidden;
+  }
+  .savings-cell{padding:30px 26px;text-align:center}
+  .savings-cell + .savings-cell{border-left:1px solid #E4EAF5}
+  .savings-label{font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .savings-cell .num{font-size:1.7rem;font-weight:700;color:var(--navy-500)}
+  .savings-cell .num.strike{color:#8A97AF;text-decoration:line-through;text-decoration-color:#C4CEE0;text-decoration-thickness:2px;font-weight:600}
+  .savings-cell.win{background:var(--green-soft)}
+  .savings-cell.win .num{color:var(--green);font-size:2rem;font-weight:800}
+  .savings-cell small{display:block;color:var(--muted);font-size:.82rem;margin-top:6px}
+
+  /* ---------- SEÇÕES ---------- */
+  section{padding:64px 0 8px}
+  .sec-eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--navy-500);margin-bottom:10px}
+  .sec-title{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;color:var(--navy-900);margin-bottom:12px;letter-spacing:-.01em}
+  .sec-desc{color:var(--muted);max-width:680px;margin-bottom:34px}
+
+  /* Estratégia — passos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+  .step{
+    background:var(--white);border-radius:var(--radius);padding:26px 24px;
+    box-shadow:var(--shadow);position:relative;
+    border-top:4px solid var(--ice);
+  }
+  .step:last-child{border-top-color:var(--navy-500)}
+  .step-n{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--ice-soft);color:var(--navy-500);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora';font-weight:700;font-size:.9rem;margin-bottom:14px;
+  }
+  .step h3{font-size:1rem;color:var(--navy-900);margin-bottom:6px}
+  .step .num{font-size:1.5rem;font-weight:700;color:var(--navy-500);display:block;margin:4px 0}
+  .step p{font-size:.88rem;color:var(--muted)}
+  .step .bonus{
+    display:inline-block;background:var(--green-soft);color:var(--green);
+    font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:8px;
+  }
+  .leftover{
+    background:var(--ice-soft);border-radius:12px;padding:16px 20px;
+    font-size:.92rem;color:var(--navy-700);
+    display:flex;align-items:center;gap:10px;
+  }
+  .leftover strong{font-family:'Sora'}
+
+  /* Por pessoa */
+  .perpax{
+    background:linear-gradient(135deg,var(--navy-700),var(--navy-500));
+    color:var(--white);border-radius:var(--radius);
+    padding:34px 30px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+    box-shadow:var(--shadow);
+  }
+  .perpax .big{font-family:'Sora';font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800}
+  .perpax .plus{font-size:1.4rem;color:var(--ice)}
+  .perpax .lbl{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);display:block;margin-bottom:4px;font-weight:600}
+  .perpax .note{flex-basis:100%;font-size:.85rem;color:#CBDAF3;border-top:1px solid rgba(175,198,236,.3);padding-top:14px;margin-top:4px}
+
+  /* Prints */
+  .shot{
+    background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .shot-bar{
+    display:flex;align-items:center;gap:8px;
+    background:var(--navy-900);padding:12px 18px;
+  }
+  .shot-bar span{width:10px;height:10px;border-radius:50%;background:rgba(175,198,236,.5)}
+  .shot-bar em{margin-left:8px;font-style:normal;color:var(--ice);font-size:.8rem;font-weight:500}
+  .shot img{display:block;width:100%;height:auto}
+  .shot-caption{padding:16px 20px;font-size:.88rem;color:var(--muted);border-top:1px solid #EDF1F8}
+  .shot-caption strong{color:var(--navy-700)}
+
+  .flight-facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .fact{
+    background:var(--white);border:1px solid #E1E8F4;border-radius:12px;
+    padding:12px 16px;font-size:.85rem;color:var(--text);
+  }
+  .fact b{color:var(--navy-500);font-family:'Sora';font-weight:600}
+
+  /* Comparativo */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cmp{
+    background:var(--white);border-radius:var(--radius);padding:30px 28px;
+    box-shadow:var(--shadow);
+  }
+  .cmp.best{outline:2px solid var(--green);position:relative}
+  .cmp .tag{
+    font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:14px;display:block;
+  }
+  .cmp.best .tag{color:var(--green)}
+  .cmp .price{font-family:'Sora';font-size:2rem;font-weight:800;color:#8A97AF;text-decoration:line-through;text-decoration-color:#C4CEE0}
+  .cmp.best .price{color:var(--navy-900);text-decoration:none}
+  .cmp ul{list-style:none;margin-top:18px}
+  .cmp li{font-size:.9rem;color:var(--muted);padding:7px 0;border-top:1px solid #EFF3FA}
+  .cmp li b{color:var(--text)}
+  .ribbon{
+    position:absolute;top:-14px;right:20px;
+    background:var(--green);color:#fff;font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 14px;
+  }
+  .final-banner{
+    margin-top:22px;background:var(--green-soft);border-radius:var(--radius);
+    padding:28px;text-align:center;
+  }
+  .final-banner .num{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800;color:var(--green)}
+  .final-banner p{color:#2E6B54;font-size:.95rem;margin-top:6px}
+
+  /* Footer */
+  footer{
+    margin-top:80px;
+    background:linear-gradient(135deg,var(--navy-900),var(--navy-500));
+    color:var(--white);padding:48px 0 36px;text-align:center;
+  }
+  footer img{height:60px;width:auto;margin-bottom:18px}
+  footer .tagline{font-family:'Sora';font-size:1.05rem;font-weight:600;color:var(--ice);margin-bottom:22px}
+  .contacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .contacts a{
+    color:#EAF1FC;text-decoration:none;font-size:.9rem;
+    border:1px solid rgba(175,198,236,.35);border-radius:999px;padding:9px 18px;
+    transition:background .2s;
+  }
+  .contacts a:hover,.contacts a:focus-visible{background:rgba(255,255,255,.12)}
+  footer small{color:#9FB6DE;font-size:.78rem}
+
+  @media (max-width:860px){
+    .savings-card{grid-template-columns:1fr}
+    .savings-cell + .savings-cell{border-left:none;border-top:1px solid #E4EAF5}
+    .steps{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .route-path svg{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <img src="logo-horizontal-branco.png" alt="Domingues Viagens • Gestão de Milhas">
+    <div class="header-tag">Cotação exclusiva com milhas</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Dezembro • Voo de ida • LATAM</span>
+    <div class="route">
+      <h1>São Paulo</h1>
+      <div class="route-path" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      </div>
+      <h1>Cancún</h1>
+    </div>
+    <p class="sub">Planejamento estratégico de milhas para a família viajar pagando <strong>apenas as taxas de embarque</strong> — as passagens saem por pontos, com transferência bonificada.</p>
+    <div class="chips">
+      <span class="chip">👨‍👩‍👧‍👦 4 passageiros</span>
+      <span class="chip">2 adultos</span>
+      <span class="chip">2 crianças (2 e 4 anos)</span>
+      <span class="chip">Classe Econômica</span>
+      <span class="chip">Emissão via LATAM Pass</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="savings-card">
+    <div class="savings-cell">
+      <div class="savings-label">Preço em dinheiro (4 pax)</div>
+      <div class="num strike">R$ 6.944,48</div>
+      <small>Tarifa LATAM: R$ 1.736,12 por pessoa</small>
+    </div>
+    <div class="savings-cell">
+      <div class="savings-label">O que você paga com milhas</div>
+      <div class="num">R$ 1.433,56</div>
+      <small>Somente taxas de embarque (R$ 358,39 × 4)</small>
+    </div>
+    <div class="savings-cell win">
+      <div class="savings-label">Economia em dinheiro</div>
+      <div class="num">R$ 5.510,92</div>
+      <small>≈ 79% a menos no desembolso da ida</small>
+    </div>
+  </div>
+</div>
+
+<section id="estrategia">
+  <div class="wrap">
+    <div class="sec-eyebrow">A estratégia</div>
+    <h2 class="sec-title">Como seus pontos viram passagens</h2>
+    <p class="sec-desc">Em vez de comprar as passagens em dinheiro, aproveitamos os pontos acumulados no cartão e uma promoção de transferência bonificada — cada ponto rende mais.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <h3>Pontos no C6 Bank</h3>
+        <span class="num">178.000 pts</span>
+        <p>Saldo disponível no programa Átomos, acumulado nas suas compras do dia a dia.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <h3>Transferência bonificada</h3>
+        <span class="num">213.600 milhas</span>
+        <p>Enviando os pontos para a LATAM Pass durante a promoção, o saldo cresce sem gastar nada a mais.</p>
+        <span class="bonus">+20% de bônus</span>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <h3>Emissão das passagens</h3>
+        <span class="num">191.352 milhas</span>
+        <p>Milhas usadas para emitir a ida dos 4 passageiros + taxas de embarque de R$ 1.433,56.</p>
+      </div>
+    </div>
+
+    <div class="leftover">
+      <span aria-hidden="true">✈️</span>
+      <span>Depois da emissão ainda <strong>sobram 22.248 milhas</strong> na conta LATAM Pass — um adiantamento para a próxima viagem.</span>
+    </div>
+  </div>
+</section>
+
+<section id="por-pessoa">
+  <div class="wrap">
+    <div class="sec-eyebrow">Custo por passageiro</div>
+    <h2 class="sec-title">Quanto sai cada passagem</h2>
+    <div class="perpax">
+      <div>
+        <span class="lbl">Milhas por pessoa</span>
+        <span class="big">47.838</span>
+      </div>
+      <span class="plus" aria-hidden="true">+</span>
+      <div>
+        <span class="lbl">Taxa de embarque por pessoa</span>
+        <span class="big">R$ 358,39</span>
+      </div>
+      <p class="note">As milhas cobrem 100% da tarifa. O único desembolso em dinheiro é a taxa de embarque, cobrada por passageiro.</p>
+    </div>
+  </div>
+</section>
+
+<section id="horarios">
+  <div class="wrap">
+    <div class="sec-eyebrow">O voo</div>
+    <h2 class="sec-title">Horários e trajeto da ida</h2>
+    <p class="sec-desc">Saída de Guarulhos na quarta-feira, 9 de dezembro, com conexão em Lima (Peru) e chegada em Cancún no dia seguinte à tarde.</p>
+
+    <div class="shot">
+      <div class="shot-bar"><span></span><span></span><span></span><em>Google Voos — São Paulo → Cancún</em></div>
+      <img src="print-google-voos.png" alt="Print do Google Voos com os horários: GRU 21:25 → LIM 00:35, conexão de 8h35 em Lima, LIM 09:10 → CUN 14:50, voos LATAM LA 8122 e LA 2458">
+      <div class="shot-caption"><strong>Resumo:</strong> GRU 21:25 → Lima 00:35 (5h10 de voo) • conexão de 8h35 em Lima • Lima 09:10 → Cancún 14:50 (5h40 de voo).</div>
+    </div>
+
+    <div class="flight-facts">
+      <div class="fact">🛫 Saída <b>21:25</b> — GRU (Guarulhos)</div>
+      <div class="fact">🔁 Conexão em <b>Lima (LIM)</b> — 8h35</div>
+      <div class="fact">🛬 Chegada <b>14:50</b> — Cancún (CUN)</div>
+      <div class="fact">🎒 <b>1 bagagem de mão grátis</b> por passageiro</div>
+    </div>
+  </div>
+</section>
+
+<section id="referencia">
+  <div class="wrap">
+    <div class="sec-eyebrow">Referência de preço</div>
+    <h2 class="sec-title">Quanto custaria pagando em dinheiro</h2>
+    <p class="sec-desc">Este é o valor oficial no site da LATAM para o mesmo voo, na mesma data. O preço mostrado é <strong>por pessoa</strong> — multiplicando pelos 4 passageiros, chegamos ao total que você deixa de pagar.</p>
+
+    <div class="shot">
+      <div class="shot-bar"><span></span><span></span><span></span><em>Site LATAM — tarifa Light por passageiro</em></div>
+      <img src="print-latam-preco.png" alt="Print do site da LATAM mostrando o resumo da viagem São Paulo a Cancún em 9 de dezembro, tarifa Light de BRL 1.736,12 por passageiro, sendo BRL 1.377,73 de voo e BRL 358,39 de taxas e impostos">
+      <div class="shot-caption">
+        <strong>Conta rápida:</strong> R$ 1.736,12 por pessoa × 4 passageiros = <strong>R$ 6.944,48</strong> no total da ida. Com as milhas, esse valor cai para apenas as taxas: R$ 1.433,56.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comparativo">
+  <div class="wrap">
+    <div class="sec-eyebrow">Comparativo final</div>
+    <h2 class="sec-title">Dinheiro × Milhas</h2>
+
+    <div class="compare">
+      <div class="cmp">
+        <span class="tag">Sem estratégia — pagando em dinheiro</span>
+        <div class="price">R$ 6.944,48</div>
+        <ul>
+          <li>Tarifa: <b>R$ 1.377,73</b> por pessoa</li>
+          <li>Taxas e impostos: <b>R$ 358,39</b> por pessoa</li>
+          <li>Total por pessoa: <b>R$ 1.736,12</b></li>
+          <li>Pontos do cartão: <b>parados, sem uso</b></li>
+        </ul>
+      </div>
+      <div class="cmp best">
+        <span class="ribbon">Sua escolha</span>
+        <span class="tag">Com a Domingues — usando milhas</span>
+        <div class="price">R$ 1.433,56</div>
+        <ul>
+          <li>Tarifa: <b>coberta 100% pelas milhas</b></li>
+          <li>Milhas usadas: <b>191.352</b> (47.838 por pessoa)</li>
+          <li>Desembolso: <b>só as taxas de embarque</b></li>
+          <li>Ainda sobram: <b>22.248 milhas</b> para o futuro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="final-banner">
+      <div class="num">Você economiza R$ 5.510,92</div>
+      <p>Cerca de 79% de redução no custo da ida — seus pontos trabalhando pela sua viagem em família. 🌴</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-horizontal-branco.png" alt="Domingues Viagens • Gestão de Milhas">
+    <p class="tagline">Você escolhe o destino. Eu cuido da estratégia.</p>
+    <div class="contacts">
+      <a href="https://wa.me/5515981646861" target="_blank" rel="noopener">WhatsApp (15) 98164-6861</a>
+      <a href="https://instagram.com/dominguesviagens" target="_blank" rel="noopener">@dominguesviagens</a>
+      <a href="mailto:alan_aad@hotmail.com">alan_aad@hotmail.com</a>
+    </div>
+    <small>Valores e disponibilidade sujeitos a alteração conforme regras da LATAM Pass e do programa Átomos (C6 Bank) no momento da emissão.</small>
+  </div>
+</footer>
+
+</body>
+</html>
